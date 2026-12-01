@@ -39,7 +39,10 @@
 
 <script>
 // Store Manager is on this same computer (port 3000); use whatever address this page was opened with.
-document.getElementById('smLink').href = location.protocol + '//' + location.hostname + ':3000/';
+// Through Tailscale (https://<pc>.ts.net) it only answers on the default https port, not :3000.
+document.getElementById('smLink').href = location.hostname.endsWith('.ts.net')
+  ? 'https://' + location.hostname + '/'
+  : location.protocol + '//' + location.hostname + ':3000/';
 document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', e => {
   e.preventDefault();
   const el = document.getElementById(b.dataset.copy);
